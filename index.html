@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰语零基础学习</title>
+<meta name="theme-color" content="#16a085">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="泰语学习">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🇹🇭 泰语零基础学习</h1>
+  <p>44 辅音 · 5 声调 · 21 元音 · 手写五线格 · 词汇句子 · 抽认测验 · 进度统计</p>
+</header>
+<div id="voiceBanner">⚠ 未检测到泰语音频包（th-TH），发音可能不准确。Windows 用户可在「设置 → 时间和语言 → 语音」添加泰语语音后刷新页面。</div>
+
+<nav>
+  <button class="on" data-tab="letters">🔤 字母</button>
+  <button data-tab="tones">🎼 声调</button>
+  <button data-tab="vowels">✨ 元音</button>
+  <button data-tab="write">✍️ 书写</button>
+  <button data-tab="vocab">📚 词汇</button>
+  <button data-tab="sentences">💬 句子</button>
+  <button data-tab="quiz">🎯 测验</button>
+  <button data-tab="stats">📈 进度</button>
+</nav>
+
+<main>
+
+<!-- 字母 -->
+<section id="tab-letters" class="on">
+  <h2>44 个辅音字母</h2>
+  <p class="tip">点击卡片听记忆词发音并标记「已学」。三类声母决定声调规则：<b style="color:var(--high)">高类</b>（ข ฃ ฉ ฐ ถ ผ ฝ ศ ษ ส ห）· <b style="color:var(--mid)">中类</b>（ก จ ฎ ฏ ด ต บ ป อ）· <b style="color:var(--low)">低类</b>（其余 24 个）。</p>
+  <div class="filters" id="letterFilters"></div>
+  <div class="grid g5" id="consonantGrid"></div>
+</section>
+
+<!-- 声调 -->
+<section id="tab-tones">
+  <h2>5 个声调</h2>
+  <p class="tip">泰语是声调语言，同样的辅音元音，声调不同意思完全不同。点击 🔊 听例词。</p>
+  <div id="toneList"></div>
+
+  <h3>声调五线谱（音高走势）</h3>
+  <p class="tip">把 5 个声调画到<b>五线谱</b>上：五条线从下到上对应音高 <b>1–5</b>（即 Chao 调值），彩色曲线就是每个声调的音高走势——● 实心点是起音，○ 空心点是收音。点击任意一小节可听例词。</p>
+  <div class="card tone-staff" id="toneStaff"></div>
+
+  <h3>声调符号（4 + 1）</h3>
+  <div class="grid g3" id="toneMarks"></div>
+
+  <h3>声调规则表（核心）</h3>
+  <p class="tip">先看辅音属于<b>高/中/低</b>哪一类，再看音节是<b>活</b>（长元音或鼻音韵尾 م น ง ย ว）还是<b>死</b>（以塞音ก ข ค ป ต ด บ … 收尾，或以ะ/็ 结尾），最后看有无声调符号，即可推出声调。点击表格中的例词可发音。</p>
+  <div class="card" style="overflow-x:auto" id="ruleTable"></div>
+  <p class="tip">记忆口诀：<br>
+  ① 中类活音节：无符号=中，่=低，้=降，๊=高，๋=升<br>
+  ② 中类死音节：无符号=<b>低</b>（长短相同），้=降，๊=高，๋=升<br>
+  ③ 高类活音节：无符号=<b>升</b>，่=低，้=降<br>
+  ④ 高类死音节：无符号=<b>低</b>，้=降（长短相同）<br>
+  ⑤ 低类活音节：无符号=<b>中</b>，่=降，้=高<br>
+  ⑥ 低类死短：无符号=<b>高</b>，่=降，๋=升；低类死长：无符号=<b>降</b>，้=高，๋=升<br>
+  ⑦ <b>อักษรนำ</b>：ห 后接低类辅音时，整个音节按高类处理（如 ใหม่、หวาน、หนึ่ง）</p>
+</section>
+
+<!-- 元音 -->
+<section id="tab-vowels">
+  <h2>元音符号</h2>
+  <p class="tip">点击卡片听例词。注意：元音可写在辅音前、后、上、下不同位置。</p>
+  <div class="grid g4" id="vowelGrid"></div>
+  <h3>泰文数字</h3>
+  <div class="grid g5" id="numeralGrid"></div>
+</section>
+
+<!-- 书写 -->
+<section id="tab-write">
+  <h2>手写练习 · 五线格</h2>
+  <p class="tip">标准<b>五线格</b>版式：5 条浅灰细线通栏等距排列，<b>字身占第 1–5 线、第 5 线为基线</b>；声调符号与上置元音（ิ ี ั ่ ้ ๊ ๋ 等）写在第 1 线上方，下置元音与尾笔（ุ ู ญ ฐ ฒ 等）垂到第 5 线以下。先选类别与字符，再用鼠标或手指在格上<b>描红</b>。每个条目均标注<b>国际音标（IPA）</b>与<b>字符顺序</b>（泰文按从左到右的视觉顺序书写，上/下附着符号随位置补写）。</p>
+  <div class="filters" id="writeFilters"></div>
+  <div class="write-chips" id="writeChips"></div>
+  <div class="write-wrap">
+    <div>
+      <div class="staff-box"><canvas id="staffCanvas"></canvas></div>
+      <div class="staff-tools">
+        <button id="staffClear">🧽 清除笔迹</button>
+        <button id="staffTpl">👁 隐藏模板</button>
+        <button id="staffPlay">🔊 发音</button>
+        <button id="staffOwn" style="display:none">🔈 辅音本身音</button>
+      </div>
+    </div>
+    <div class="card write-info" id="writeInfo"></div>
+  </div>
+  <div class="card" id="strokeInfo"></div>
+</section>
+
+<!-- 词汇 -->
+<section id="tab-vocab">
+  <h2>分类词汇</h2>
+  <p class="tip">点击词条听发音。IPA 按声调规则推导，实际发音以语音合成为准。</p>
+  <div class="vocab-cat" id="vocabCats"></div>
+  <div class="grid g3" id="vocabList"></div>
+</section>
+
+<!-- 句子 -->
+<section id="tab-sentences">
+  <h2>常用句子</h2>
+  <p class="tip">点击 🔊 慢速听整句。先跟读三遍，再看中文意思。</p>
+  <div id="sentenceList"></div>
+</section>
+
+<!-- 测验 -->
+<section id="tab-quiz">
+  <h2>抽认测验</h2>
+  <div id="quizStart" class="quiz-box">
+    <div class="quiz-q">共 12 题 · 混合题型</div>
+    <div class="quiz-word">🎯</div>
+    <div class="quiz-ipa">词汇互译 · 辅音记忆词 · 听音辨词</div>
+    <button class="big-btn">开始测验</button>
+  </div>
+  <div id="quizResult" class="quiz-box" style="display:none"></div>
+  <div id="quizBox" class="quiz-box" style="display:none">
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-word" id="quizWord"></div>
+    <div class="quiz-ipa" id="quizIpa"></div>
+    <div class="options" id="quizOptions"></div>
+    <button class="big-btn" id="quizAgain" style="display:none">再来一次</button>
+  </div>
+</section>
+
+<!-- 进度 -->
+<section id="tab-stats">
+  <h2>学习进度</h2>
+  <div class="stat" id="statGrid"></div>
+  <h3>最近测验</h3>
+  <div class="card" id="historyBox"></div>
+  <button class="reset" id="resetBtn">清除全部进度</button>
+</section>
+
+</main>
+
+<footer>数据来源：泰文维基百科（已核验） · 本地运行，进度保存在浏览器 localStorage</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
