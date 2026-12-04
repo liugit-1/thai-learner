@@ -1,0 +1,17 @@
+{
+  "name": "泰语零基础学习",
+  "short_name": "泰语学习",
+  "description": "44辅音 · 5声调 · 21元音 · 手写五线格 · 词汇句子 · 抽认测验 · 进度统计",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f3ee",
+  "theme_color": "#16a085",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
