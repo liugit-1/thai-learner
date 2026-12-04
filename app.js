@@ -1,25 +1,44 @@
 // ===== 泰语学习程序 · 逻辑 =====
 
 // ---------- 语音 ----------
+// 优先播放预生成音频（audio/manifest.js）：兼容不支持 speechSynthesis 的浏览器（如华为自带浏览器）
 let thaiVoice = null;
+let audioEl = null;
+function hasBundleAudio() {
+  return typeof AUDIO_MANIFEST !== 'undefined' && AUDIO_MANIFEST && Object.keys(AUDIO_MANIFEST).length > 0;
+}
 function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices();
   thaiVoice = vs.find(v => v.lang === 'th-TH') || vs.find(v => v.lang && v.lang.startsWith('th')) || null;
   const banner = document.getElementById('voiceBanner');
-  if (banner) banner.style.display = thaiVoice ? 'none' : 'block';
+  // 已有预打包音频，就不再提示安装系统语音包
+  if (banner) banner.style.display = (thaiVoice || hasBundleAudio()) ? 'none' : 'block';
 }
 if ('speechSynthesis' in window) {
   loadVoices();
   speechSynthesis.onvoiceschanged = loadVoices;
 }
-function speak(text) {
-  if (!('speechSynthesis' in window)) { alert('当前浏览器不支持语音合成'); return; }
+function ttsSpeak(text) {
+  if (!('speechSynthesis' in window)) return false;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'th-TH';
   if (thaiVoice) u.voice = thaiVoice;
   u.rate = 0.8;
   speechSynthesis.speak(u);
+  return true;
+}
+function speak(text) {
+  const f = (typeof AUDIO_MANIFEST !== 'undefined' && AUDIO_MANIFEST) ? AUDIO_MANIFEST[text] : '';
+  if (f) {
+    if (!audioEl) audioEl = new Audio();
+    audioEl.pause();
+    audioEl.src = 'audio/' + f;
+    audioEl.play().catch(() => { if (!ttsSpeak(text)) alert('发音播放失败，请用 Chrome 打开本页'); });
+    return;
+  }
+  if (!ttsSpeak(text)) alert('该发音暂无音频，且当前浏览器不支持语音合成');
 }
 
 // ---------- 进度存储 ----------
