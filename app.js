@@ -189,7 +189,7 @@ function renderVowels() {
       <div class="ch">${v.c}</div>
       <div class="th">${v.th}</div>
       <div class="zh">${v.zh}</div>
-      <div class="ipa">${v.own}</div>
+      <div class="ipa">${v.own}${v.say ? `<button class="ipa-play" title="听元音本身的发音（${v.say}）" onclick="event.stopPropagation();speak('${v.say}')">🔊</button>` : ''}</div>
       <div class="ex">例词 ${v.ex} <span style="font-size:12px;color:var(--accent2)">${v.ipa}</span></div>
       <div class="zh" style="margin-top:4px">${v.note}</div>
     </div>`).join('');
@@ -254,7 +254,7 @@ let wCat = 'consonant', wIdx = 0, wTpl = true;
 
 function writeItems(cat) {
   if (cat === 'consonant') return DATA.consonants.map(x => ({ th: x.c, ipa: '/' + x.ipa + '/', name: x.kw + ' · ' + x.zh + '（' + DATA.classInfo[x.cls].zh + '）', say: x.kw }));
-  if (cat === 'vowel') return DATA.vowels.map(v => ({ th: v.c, ipa: v.own + '　例词 ' + v.ex + ' ' + v.ipa, name: v.th + ' · ' + v.zh + ' — ' + v.note, say: v.ex }));
+  if (cat === 'vowel') return DATA.vowels.map(v => ({ th: v.c, ipa: v.own + '　例词 ' + v.ex + ' ' + v.ipa, name: v.th + ' · ' + v.zh + ' — ' + v.note, say: v.ex, own: v.say }));
   if (cat === 'tone') {
     const seen = new Set(), out = [];
     DATA.tones.forEach(t => { if (!seen.has(t.ex)) { seen.add(t.ex); out.push({ th: t.ex, ipa: t.exIpa, name: t.zh + ' · ' + t.exZh, say: t.ex }); } });
@@ -289,7 +289,11 @@ function renderWrite() {
   const items = writeItems(wCat);
   if (wIdx >= items.length) wIdx = 0;
   const ownBtn = document.getElementById('staffOwn');
-  if (ownBtn) ownBtn.style.display = wCat === 'consonant' ? '' : 'none';
+  if (ownBtn) {
+    const showOwn = wCat === 'consonant' || (wCat === 'vowel' && items[wIdx].own);
+    ownBtn.style.display = showOwn ? '' : 'none';
+    ownBtn.textContent = wCat === 'vowel' ? '🔈 元音本身音' : '🔈 辅音本身音';
+  }
   const box = document.getElementById('writeChips');
   box.innerHTML = items.map((it, i) =>
     `<button data-i="${i}" class="${i === wIdx ? 'on' : ''}${Array.from(it.th).length > 4 ? ' long' : ''}">${it.th}</button>`).join('');
@@ -394,6 +398,7 @@ function initWriteCanvas() {
   };
   document.getElementById('staffOwn').onclick = () => {
     const it = writeItems(wCat)[wIdx];
+    if (wCat === 'vowel' && it.own) { speak(it.own); return; }
     speak(it.th + 'ะ'); // 辅音本身发音：辅音 + สระอะ 最小音节
   };
   window.addEventListener('resize', () => {
