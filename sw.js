@@ -1,6 +1,6 @@
 // Service Worker: offline cache (PWA)
 // Only registered on http/https; local file:// usage unaffected.
-const CACHE = 'thai-learner-v2';
+const CACHE = 'thai-learner-v3';
 const ASSETS = [
   './',
   './index.html',
